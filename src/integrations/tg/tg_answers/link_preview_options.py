@@ -31,7 +31,7 @@ class TgLinkPreviewOptions(TgAnswer):
             httpx.Request(
                 request.method,
                 furl(request.url).add(frozendict({
-                    'link_preview_options': orjson.dumps(frozendict({'is_disabled': self._disabled})).encode('utf-8'),
+                    'link_preview_options': orjson.dumps(frozendict({'is_disabled': self._disabled})).decode('utf-8'),
                 })).url,
             )
             for request in await self._origin.build(update)

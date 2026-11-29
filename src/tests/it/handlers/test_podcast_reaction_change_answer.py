@@ -156,7 +156,7 @@ async def test(pgsql, fake_redis, reaction, podcast_id, button1, button2):
             'chat': frozendict({'id': 1}),
             'callback_query': frozendict({'data': '{0}({1})'.format(reaction, podcast_id)}),
             'message': frozendict({'message_id': 1, 'text': '/podcast{0}'.format(podcast_id)}),
-        }))),
+        })).decode('utf-8')),
     )
 
     assert len(got) == 1
