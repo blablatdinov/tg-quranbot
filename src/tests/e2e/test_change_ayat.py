@@ -4,10 +4,10 @@
 import time
 from pathlib import Path
 
+import orjson
 import pika
 import psycopg2
 import pytest
-import orjson
 
 
 @pytest.fixture

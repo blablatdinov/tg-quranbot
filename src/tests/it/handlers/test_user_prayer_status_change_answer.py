@@ -3,9 +3,9 @@
 
 import datetime
 
+import orjson
 import pytest
 import pytz
-import orjson
 from sqlalchemy import text
 
 from app_types.fk_async_str import FkAsyncStr

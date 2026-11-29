@@ -4,9 +4,9 @@
 import datetime
 import uuid
 
+import orjson
 import pytest
 import pytz
-import orjson
 from sqlalchemy import text
 
 from app_types.fk_log_sink import FkLogSink

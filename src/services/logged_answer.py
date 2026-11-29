@@ -6,8 +6,8 @@ import uuid
 from typing import Final, final, override
 
 import attrs
-import pytz
 import orjson
+import pytz
 
 from app_types.update import Update
 from integrations.tg.sendable import Sendable

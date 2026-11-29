@@ -9,10 +9,10 @@ import time
 from pprint import pformat
 from typing import Final
 
+import orjson
 import pika
 import psycopg2
 import pytest
-import orjson
 from loguru import logger
 from telethon.sync import TelegramClient
 

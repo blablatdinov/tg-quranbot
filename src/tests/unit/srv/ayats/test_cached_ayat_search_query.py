@@ -5,8 +5,8 @@ from contextlib import suppress
 from typing import final, override
 
 import attrs
-import pytest
 import orjson
+import pytest
 
 from app_types.fk_log_sink import FkLogSink
 from integrations.tg.tg_answers import TgAnswer

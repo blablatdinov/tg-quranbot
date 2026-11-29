@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: Copyright (c) 2018-2026 Almaz Ilaletdinov <a.ilaletdinov@yandex.ru>
 # SPDX-License-Identifier: MIT
 
-import pytest
 import orjson
+import pytest
 from furl import furl
 from sqlalchemy import text
 

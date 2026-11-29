@@ -3,8 +3,8 @@
 
 from pathlib import Path
 
-import pytest
 import orjson
+import pytest
 from eljson.json_doc import JsonDoc
 
 

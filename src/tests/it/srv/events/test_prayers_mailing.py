@@ -4,8 +4,8 @@
 import datetime
 
 import httpx
-import pytest
 import orjson
+import pytest
 from eljson.json_doc import JsonDoc
 from furl import furl
 from loguru import logger

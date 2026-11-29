@@ -3,8 +3,8 @@
 
 import datetime
 
-import pytest
 import orjson
+import pytest
 
 from app_types.fk_update import FkUpdate
 from srv.prayers.prayers_request_date import PrayersRequestDate
