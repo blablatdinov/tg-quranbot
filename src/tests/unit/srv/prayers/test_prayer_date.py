@@ -3,8 +3,8 @@
 
 import datetime
 
+import orjson
 import pytest
-import ujson
 
 from app_types.fk_update import FkUpdate
 from srv.prayers.prayers_request_date import PrayersRequestDate
@@ -23,7 +23,9 @@ async def test(time_machine):
 ])
 async def test_with_date(query, expected):
     got = await PrayersRequestDate().parse(FkUpdate(
-        ujson.dumps(frozendict({'message': frozendict({'text': query})})),
+        orjson.dumps(
+            frozendict({'message': frozendict({'text': query})}),
+        ).decode('utf-8'),
     ))
 
     assert got == expected

@@ -3,9 +3,9 @@
 
 import datetime
 
+import orjson
 import pytest
 import pytz
-import ujson
 from sqlalchemy import text
 
 from app_types.fk_async_str import FkAsyncStr
@@ -53,14 +53,14 @@ async def test_new_prayer_times(pgsql, fake_redis, time_machine, settings_ctor, 
     got = await PgPrayerTimeAnswer.new_prayers_ctor(
         pgsql, FkAnswer(), [123], fake_redis, FkLogSink(), settings_ctor(),
     ).build(
-        FkUpdate(ujson.dumps(frozendict({
+        FkUpdate(orjson.dumps(frozendict({
             'callback_query': frozendict({'data': 'mark_readed(3)'}),
             'message': frozendict({'message_id': 17, 'text': 'Время намаза'}),
             'chat': frozendict({'id': 905}),
-        }))),
+        })).decode('utf-8')),
     )
 
-    assert ujson.loads(
+    assert orjson.loads(
         got[0].url.params.get('reply_markup'),
     ) == frozendict({
         'inline_keyboard': [
@@ -121,14 +121,14 @@ async def test_button_dates(
     await prayers_factory(date)
     time_machine.move_to(date)
     got = await prayer_time_answer.build(
-        FkUpdate(ujson.dumps(frozendict({
+        FkUpdate(orjson.dumps(frozendict({
             'callback_query': frozendict({'data': 'mark_readed(3)'}),
             'message': frozendict({'message_id': 17, 'text': 'Время намаза'}),
             'chat': frozendict({'id': 905}),
-        }))),
+        })).decode('utf-8')),
     )
 
-    assert ujson.loads(
+    assert orjson.loads(
         got[0].url.params.get('reply_markup'),
     )['inline_keyboard'][1] == [
         prev_button, next_button,
@@ -141,7 +141,7 @@ async def test_today(pgsql, fake_redis, time_machine, settings_ctor):
     got = await UserPrayerStatusChangeAnswer(
         FkAnswer(), pgsql, fake_redis, FkLogSink(), settings_ctor(),
     ).build(
-        FkUpdate(ujson.dumps(frozendict({
+        FkUpdate(orjson.dumps(frozendict({
             'callback_query': frozendict({'data': 'mark_readed(3)'}),
             'message': frozendict({
                 'message_id': 17,
@@ -156,10 +156,10 @@ async def test_today(pgsql, fake_redis, time_machine, settings_ctor):
                 ]),
             }),
             'chat': frozendict({'id': 905}),
-        }))),
+        })).decode('utf-8')),
     )
 
-    assert ujson.loads(
+    assert orjson.loads(
         got[0].url.params.get('reply_markup'),
     ) == frozendict({
         'inline_keyboard': [
@@ -216,7 +216,7 @@ async def test_without_message_text(pgsql, fake_redis, settings_ctor):
     got = await UserPrayerStatusChangeAnswer(
         FkAnswer(), pgsql, fake_redis, FkLogSink(), settings_ctor(),
     ).build(
-        FkUpdate(ujson.dumps(frozendict({
+        FkUpdate(orjson.dumps(frozendict({
             'callback_query': frozendict({
                 'from': frozendict({'id': 905}),
                 'message': frozendict({
@@ -227,7 +227,7 @@ async def test_without_message_text(pgsql, fake_redis, settings_ctor):
                 'chat_instance': '-8563585384798880073',
                 'data': 'mark_readed(5)',
             }),
-        }))),
+        })).decode('utf-8')),
     )
 
     assert got[0].url.path == '/sendMessage'
@@ -240,7 +240,7 @@ async def test_without_message_text(pgsql, fake_redis, settings_ctor):
         'Ахшам: 15:07',
         'Ястү: 17:04',
     ])
-    assert ujson.loads(
+    assert orjson.loads(
         got[0].url.params['reply_markup'],
     ) == frozendict({
         'inline_keyboard': [

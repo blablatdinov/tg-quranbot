@@ -4,9 +4,9 @@
 import datetime
 import uuid
 
+import orjson
 import pytest
 import pytz
-import ujson
 from sqlalchemy import text
 
 from app_types.fk_log_sink import FkLogSink
@@ -82,7 +82,7 @@ async def test_without_message_text(pgsql, fake_redis):
     """
     debug = False
     got = await PodcastReactionChangeAnswer(debug, FkAnswer(), fake_redis, pgsql, FkLogSink()).build(
-        FkUpdate(ujson.dumps(frozendict({
+        FkUpdate(orjson.dumps(frozendict({
             'callback_query': frozendict({
                 'from': frozendict({'id': 905}),
                 'message': frozendict({
@@ -93,26 +93,26 @@ async def test_without_message_text(pgsql, fake_redis):
                 'chat_instance': '-8563585384798880073',
                 'data': 'mark_readed(5)',
             }),
-        }))),
+        })).decode('utf-8')),
     )
 
     assert got[0].url.path == '/sendMessage'
     assert got[0].url.params['text'] == '/podcast5'
-    assert got[1].url.params['reply_markup'] == ujson.dumps(
+    assert got[1].url.params['reply_markup'] == orjson.dumps(
         frozendict({
             'inline_keyboard': [[
                 frozendict({'text': '👍 1', 'callback_data': 'like(5)'}),
                 frozendict({'text': '👎 0', 'callback_data': 'dislike(5)'}),
             ]],
         }),
-    )
+    ).decode('utf-8')
 
 
 @pytest.mark.usefixtures('_once_podcast')
 async def test_without_message_with_audio(pgsql, fake_redis):
     debug = False
     got = await PodcastReactionChangeAnswer(debug, FkAnswer(), fake_redis, pgsql, FkLogSink()).build(
-        FkUpdate(ujson.dumps(frozendict({
+        FkUpdate(orjson.dumps(frozendict({
             'callback_query': frozendict({
                 'from': frozendict({'id': 905}),
                 'message': frozendict({
@@ -124,18 +124,18 @@ async def test_without_message_with_audio(pgsql, fake_redis):
                 'chat_instance': '-8563585384798880073',
                 'data': 'mark_readed(5)',
             }),
-        }))),
+        })).decode('utf-8')),
     )
 
     assert got[0].url.path == '/editMessageReplyMarkup'
-    assert got[0].url.params['reply_markup'] == ujson.dumps(
+    assert got[0].url.params['reply_markup'] == orjson.dumps(
         frozendict({
             'inline_keyboard': [[
                 frozendict({'text': '👍 1', 'callback_data': 'like(5)'}),
                 frozendict({'text': '👎 0', 'callback_data': 'dislike(5)'}),
             ]],
         }),
-    )
+    ).decode('utf-8')
 
 
 @pytest.mark.usefixtures('_existed_reaction')
@@ -152,15 +152,15 @@ async def test(pgsql, fake_redis, reaction, podcast_id, button1, button2):
     got = await PodcastReactionChangeAnswer(
         debug, FkAnswer(), fake_redis, pgsql, FkLogSink(),
     ).build(FkUpdate(
-        ujson.dumps(frozendict({
+        orjson.dumps(frozendict({
             'chat': frozendict({'id': 1}),
             'callback_query': frozendict({'data': '{0}({1})'.format(reaction, podcast_id)}),
             'message': frozendict({'message_id': 1, 'text': '/podcast{0}'.format(podcast_id)}),
-        }))),
+        })).decode('utf-8')),
     )
 
     assert len(got) == 1
-    assert ujson.loads(
+    assert orjson.loads(
         got[0].url.params['reply_markup'],
     ) == frozendict({
         'inline_keyboard': [[

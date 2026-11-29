@@ -9,10 +9,10 @@ import time
 from pprint import pformat
 from typing import Final
 
+import orjson
 import pika
 import psycopg2
 import pytest
-import ujson
 from loguru import logger
 from telethon.sync import TelegramClient
 
@@ -142,7 +142,7 @@ def wait_event(rbmq_channel, queues):
                 continue
             body = body.decode('utf-8')
             rbmq_channel.basic_ack(method_frame.delivery_tag)
-            events.append(ujson.loads(body))
+            events.append(orjson.loads(body))
             if len(events) == count:
                 return sorted(
                     events,

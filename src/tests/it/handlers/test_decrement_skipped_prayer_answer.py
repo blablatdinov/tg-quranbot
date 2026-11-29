@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: Copyright (c) 2018-2026 Almaz Ilaletdinov <a.ilaletdinov@yandex.ru>
 # SPDX-License-Identifier: MIT
 
+import orjson
 import pytest
-import ujson
 from sqlalchemy import text
 
 from app_types.fk_update import FkUpdate
@@ -33,7 +33,7 @@ async def test(callback_update_factory, pgsql):
                 "WHERE pau.user_id = 358610865 AND pau.is_read = 't'",
             ])),
         )).scalar() == 63
-    assert ujson.loads(
+    assert orjson.loads(
         got[0].url.params['reply_markup'],
     ) == frozendict({
         'inline_keyboard': [

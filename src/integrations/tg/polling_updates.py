@@ -5,7 +5,7 @@ from typing import SupportsInt, final, override
 
 import attrs
 import httpx
-import ujson
+import orjson
 
 from app_types.update import Update
 from integrations.tg.udpates_url_interface import UpdatesURLInterface
@@ -48,7 +48,7 @@ class PollingUpdatesIterator(UpdatesIterator):  # noqa: PEO200
                 return []
             resp_content = resp.text
             try:
-                parsed_result = ujson.loads(resp_content)['result']
+                parsed_result = orjson.loads(resp_content)['result']
             except KeyError:
                 return []
             if not parsed_result:

@@ -3,10 +3,10 @@
 
 # flake8: noqa: WPS202
 import datetime
-import json
 import uuid
 from operator import truediv
 
+import orjson
 import pytest
 import pytz
 from furl import furl
@@ -104,12 +104,12 @@ async def _db_podcast_without_telegram_file_id(pgsql):
             .add(frozendict({
                 'chat_id': '123',
                 'audio': 'aoiejf298jr9p23u8qr3',
-                'reply_markup': json.dumps(frozendict({
+                'reply_markup': orjson.dumps(frozendict({
                     'inline_keyboard': [[
                         frozendict({'text': '👍 0', 'callback_data': 'like(1)'}),
                         frozendict({'text': '👎 0', 'callback_data': 'dislike(1)'}),
                     ]],
-                })),
+                })).decode('utf-8'),
             }))
         ),
     ),
@@ -120,12 +120,12 @@ async def _db_podcast_without_telegram_file_id(pgsql):
             .add(frozendict({
                 'chat_id': '123',
                 'text': 'https://link-to-file.domain',
-                'reply_markup': json.dumps(frozendict({
+                'reply_markup': orjson.dumps(frozendict({
                     'inline_keyboard': [[
                         frozendict({'text': '👍 0', 'callback_data': 'like(1)'}),
                         frozendict({'text': '👎 0', 'callback_data': 'dislike(1)'}),
                     ]],
-                })),
+                })).decode('utf-8'),
             }))
         ),
     ),

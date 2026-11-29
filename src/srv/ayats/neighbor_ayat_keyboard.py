@@ -4,7 +4,7 @@
 from typing import final, override
 
 import attrs
-import ujson
+import orjson
 
 from app_types.update import Update
 from integrations.tg.keyboard import Keyboard
@@ -40,6 +40,6 @@ class NeighborAyatKeyboard(Keyboard):
         right_button = await btns.right()
         if right_button:
             buttons.append(right_button)
-        return ujson.dumps(frozendict({
+        return orjson.dumps(frozendict({
             'inline_keyboard': [buttons],
-        }))
+        })).decode('utf-8')

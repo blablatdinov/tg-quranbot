@@ -6,7 +6,7 @@ from urllib import parse as url_parse
 
 import attrs
 import httpx
-import ujson
+import orjson
 
 from app_types.logger import LogSink
 from app_types.update import Update
@@ -42,4 +42,4 @@ class SendableAnswer(Sendable):
                 responses.append(resp.text)
                 if resp.status_code != success_status:
                     raise TelegramIntegrationsError(resp.text)
-            return [ujson.loads(response) for response in responses]
+            return [orjson.loads(response) for response in responses]

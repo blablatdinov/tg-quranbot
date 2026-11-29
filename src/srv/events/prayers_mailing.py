@@ -7,8 +7,8 @@ from operator import add
 from typing import Final, final, override
 
 import attrs
+import orjson
 import pytz
-import ujson
 from eljson.json import Json
 from redis.asyncio import Redis
 from sqlalchemy import text
@@ -111,7 +111,9 @@ class PrayersMailingPublishedEvent(ReceivedEvent):
                             date,
                             TgChatId(
                                 FkUpdate(
-                                    ujson.dumps(frozendict({'chat': frozendict({'id': active_user[CHAT_ID]})})),
+                                    orjson.dumps(frozendict(
+                                        {'chat': frozendict({'id': active_user[CHAT_ID]})},
+                                    )).decode('utf-8'),
                                 ),
                             ),
                         ),

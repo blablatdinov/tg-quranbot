@@ -4,7 +4,7 @@
 from typing import final, override
 
 import attrs
-import ujson
+import orjson
 
 from app_types.update import Update
 from integrations.tg.keyboard import Keyboard
@@ -25,6 +25,6 @@ class ResizedKeyboard(Keyboard):
         :return: str
         """
         origin_keyboard = await self._origin.generate(update)
-        keyboard_as_dict = ujson.loads(origin_keyboard)
+        keyboard_as_dict = orjson.loads(origin_keyboard)
         keyboard_as_dict['resize_keyboard'] = True
-        return ujson.dumps(keyboard_as_dict)
+        return orjson.dumps(keyboard_as_dict).decode('utf-8')

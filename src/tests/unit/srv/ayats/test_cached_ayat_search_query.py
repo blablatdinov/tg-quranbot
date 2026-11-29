@@ -5,8 +5,8 @@ from contextlib import suppress
 from typing import final, override
 
 import attrs
+import orjson
 import pytest
-import ujson
 
 from app_types.fk_log_sink import FkLogSink
 from integrations.tg.tg_answers import TgAnswer
@@ -31,7 +31,7 @@ class _TgAnswerFake(TgAnswer):
 
 @pytest.fixture
 def update():
-    return ujson.dumps(
+    return orjson.dumps(
         frozendict({
             'callback_query': None,
             'inline_query': None,
@@ -46,8 +46,7 @@ def update():
             }),
             'update_id': 637462858,
         }),
-        ensure_ascii=False,
-    )
+    ).decode('utf-8')
 
 
 async def test(update, fake_redis):

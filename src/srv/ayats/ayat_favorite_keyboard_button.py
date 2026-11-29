@@ -4,7 +4,7 @@
 from typing import final, override
 
 import attrs
-import ujson
+import orjson
 
 from app_types.async_supports_bool import AsyncSupportsBool
 from app_types.update import Update
@@ -28,7 +28,7 @@ class AyatFavoriteKeyboardButton(Keyboard):
         :param update: Update
         :return: str
         """
-        keyboard = ujson.loads(await self._origin.generate(update))
+        keyboard = orjson.loads(await self._origin.generate(update))
         is_favor = await self._is_favor.to_bool()
         keyboard['inline_keyboard'].append([frozendict({
             'text': 'Удалить из избранного' if is_favor else 'Добавить в избранное',
@@ -36,4 +36,4 @@ class AyatFavoriteKeyboardButton(Keyboard):
                 await self._ayat.identifier().ayat_id(),
             ),
         })])
-        return ujson.dumps(keyboard)
+        return orjson.dumps(keyboard).decode('utf-8')

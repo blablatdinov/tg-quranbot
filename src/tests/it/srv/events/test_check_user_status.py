@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: MIT
 
 import httpx
+import orjson
 import pytest
-import ujson
 from eljson.json_doc import JsonDoc
 from sqlalchemy import text
 
@@ -17,7 +17,8 @@ from srv.events.fk_sink import FkSink
 def _mock_actives(respx_mock):
     rv = frozendict({
         'return_value': httpx.Response(
-            200, text=ujson.dumps(frozendict({'ok': True, 'result': True})),
+            200,
+            text=orjson.dumps(frozendict({'ok': True, 'result': True})).decode('utf-8'),
         ),
     })
     respx_mock.get('https://some.domain/sendChatAction?chat_id=1&action=typing').mock(**rv)
@@ -37,7 +38,7 @@ def _mock_unsubscribed(respx_mock):
     respx_mock.get('https://some.domain/sendChatAction?chat_id=3&action=typing').mock(
         return_value=httpx.Response(
             200,
-            text=ujson.dumps(frozendict({'ok': True, 'result': True})),
+            text=orjson.dumps(frozendict({'ok': True, 'result': True})).decode('utf-8'),
         ),
     )
 

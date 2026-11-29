@@ -5,7 +5,7 @@ from typing import final, override
 
 import attrs
 import httpx
-import ujson
+import orjson
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from app_types.update import Update
@@ -50,7 +50,7 @@ class InlineQueryAnswer(TgAnswer):
                     .copy_add_param('inline_query_id', int(InlineQueryId(update)))
                     .copy_add_param(
                         'results',
-                        ujson.dumps([
+                        orjson.dumps([
                             frozendict({
                                 'id': str(idx),
                                 'type': 'article',
@@ -58,7 +58,7 @@ class InlineQueryAnswer(TgAnswer):
                                 'input_message_content': frozendict({'message_text': city_name}),
                             })
                             for idx, city_name in enumerate(city_names)
-                        ]),
+                        ]).decode('utf-8'),
                     )
                 ),
             ),

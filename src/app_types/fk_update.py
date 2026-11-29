@@ -4,7 +4,7 @@
 from typing import final, override
 
 import attrs
-import ujson
+import orjson
 
 from app_types.stringable import SupportsStr
 from app_types.update import Update
@@ -40,4 +40,4 @@ class FkUpdate(Update):
 
         :return: dict
         """
-        return ujson.loads(str(self._raw))
+        return orjson.loads(str(self._raw))

@@ -4,7 +4,7 @@
 from typing import TypedDict, final, override
 
 import attrs
-import ujson
+import orjson
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
@@ -58,7 +58,7 @@ class PodcastKeyboard(Keyboard):
                 like_count=0,
                 dislike_count=0,
             )
-        return ujson.dumps(frozendict({
+        return orjson.dumps(frozendict({
             'inline_keyboard': [[
                 frozendict({
                     'text': '👍 {0}'.format(likes_count_map['like_count']),
@@ -69,4 +69,4 @@ class PodcastKeyboard(Keyboard):
                     'callback_data': 'dislike({0})'.format(podcast_id),
                 }),
             ]],
-        }))
+        })).decode('utf-8')
