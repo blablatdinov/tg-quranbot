@@ -17,7 +17,8 @@ from srv.events.fk_sink import FkSink
 def _mock_actives(respx_mock):
     rv = frozendict({
         'return_value': httpx.Response(
-            200, text=orjson.dumps(frozendict({'ok': True, 'result': True})).decode('utf-8'),
+            200,
+            text=orjson.dumps(frozendict({'ok': True, 'result': True})).decode('utf-8'),
         ),
     })
     respx_mock.get('https://some.domain/sendChatAction?chat_id=1&action=typing').mock(**rv)

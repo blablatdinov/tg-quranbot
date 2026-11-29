@@ -23,6 +23,7 @@ TRIGGER_MESSAGE_ID: Final = 'trigger_message_id'
 TRIGGER_CALLBACK_ID: Final = 'trigger_callback_id'
 MAILING_ID: Final = 'mailing_id'
 MESSAGES_CREATED: Final = 'Messages.Created'
+ENCODING_STR: Final = 'utf-8'
 
 
 @final
@@ -46,7 +47,9 @@ class LoggedAnswer(Sendable):
                 UPDATES_LOG,
                 frozendict({
                     MESSAGES: [frozendict({
-                        MESSAGE_JSON: orjson.dumps(update.asdict()[MESSAGE_LITERAL]).decode('utf-8'),
+                        MESSAGE_JSON: orjson.dumps(
+                            update.asdict()[MESSAGE_LITERAL],
+                        ).decode(ENCODING_STR),
                         IS_UNKNOWN: False,
                         TRIGGER_MESSAGE_ID: None,
                         TRIGGER_CALLBACK_ID: None,
@@ -73,7 +76,7 @@ class LoggedAnswer(Sendable):
                 frozendict({
                     MESSAGES: [
                         frozendict({
-                            MESSAGE_JSON: orjson.dumps(answer['result']).decode('utf-8'),
+                            MESSAGE_JSON: orjson.dumps(answer['result']).decode(ENCODING_STR),
                             IS_UNKNOWN: False,
                             TRIGGER_MESSAGE_ID: update.asdict()[MESSAGE_LITERAL]['message_id'],
                             TRIGGER_CALLBACK_ID: None,
@@ -92,7 +95,7 @@ class LoggedAnswer(Sendable):
                 frozendict({
                     MESSAGES: [
                         frozendict({
-                            MESSAGE_JSON: orjson.dumps(answer['result']).decode('utf-8'),
+                            MESSAGE_JSON: orjson.dumps(answer['result']).decode(ENCODING_STR),
                             IS_UNKNOWN: False,
                             TRIGGER_MESSAGE_ID: None,
                             TRIGGER_CALLBACK_ID: update.asdict()[CALLBACK_QUERY]['id'],
@@ -110,7 +113,7 @@ class LoggedAnswer(Sendable):
                 frozendict({
                     MESSAGES: [
                         frozendict({
-                            MESSAGE_JSON: orjson.dumps(answer['result']).decode('utf-8'),
+                            MESSAGE_JSON: orjson.dumps(answer['result']).decode(ENCODING_STR),
                             IS_UNKNOWN: False,
                             TRIGGER_MESSAGE_ID: None,
                             TRIGGER_CALLBACK_ID: None,

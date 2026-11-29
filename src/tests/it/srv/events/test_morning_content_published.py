@@ -21,7 +21,8 @@ from srv.events.rabbitmq_sink import RabbitmqSink
 def _mock_http(respx_mock):
     rv = frozendict({
         'return_value': httpx.Response(
-            200, text=orjson.dumps(frozendict({'ok': True, 'result': True})).decode('utf-8'),
+            200,
+            text=orjson.dumps(frozendict({'ok': True, 'result': True})).decode('utf-8'),
         ),
     })
     url = furl('https://api.telegram.org/botfakeToken/sendMessage').add(frozendict({
