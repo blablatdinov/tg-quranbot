@@ -27,4 +27,4 @@ class ResizedKeyboard(Keyboard):
         origin_keyboard = await self._origin.generate(update)
         keyboard_as_dict = orjson.loads(origin_keyboard)
         keyboard_as_dict['resize_keyboard'] = True
-        return orjson.dumps(keyboard_as_dict)
+        return orjson.dumps(keyboard_as_dict).decode('utf-8')

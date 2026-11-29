@@ -31,4 +31,4 @@ class SkippedPrayersKeyboard(Keyboard):
                 })]
                 for field in PrayerNames.fields_without_sunrise()
             ],
-        }))
+        })).decode('utf-8')

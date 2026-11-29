@@ -24,7 +24,7 @@ async def test_add(pgsql, fake_redis):
             'callback_query': frozendict({'data': 'addToFavor(1)'}),
             'chat': frozendict({'id': 1}),
             'message': frozendict({'message_id': 1}),
-        })),
+        })).decode('utf-8'),
     ))
 
     assert orjson.loads(got[0].url.params['reply_markup']) == frozendict(
@@ -46,7 +46,7 @@ async def test_remove(pgsql, fake_redis):
             'callback_query': frozendict({'data': 'removeFromFavor(1)'}),
             'chat': frozendict({'id': 1}),
             'message': frozendict({'message_id': 1}),
-        })),
+        })).decode('utf-8'),
     ))
 
     assert orjson.loads(got[0].url.params['reply_markup']) == frozendict(

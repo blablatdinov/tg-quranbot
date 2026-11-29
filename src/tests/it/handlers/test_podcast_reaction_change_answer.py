@@ -93,7 +93,7 @@ async def test_without_message_text(pgsql, fake_redis):
                 'chat_instance': '-8563585384798880073',
                 'data': 'mark_readed(5)',
             }),
-        }))),
+        })).decode('utf-8')),
     )
 
     assert got[0].url.path == '/sendMessage'
@@ -105,7 +105,7 @@ async def test_without_message_text(pgsql, fake_redis):
                 frozendict({'text': '👎 0', 'callback_data': 'dislike(5)'}),
             ]],
         }),
-    )
+    ).decode('utf-8')
 
 
 @pytest.mark.usefixtures('_once_podcast')
@@ -124,7 +124,7 @@ async def test_without_message_with_audio(pgsql, fake_redis):
                 'chat_instance': '-8563585384798880073',
                 'data': 'mark_readed(5)',
             }),
-        }))),
+        })).decode('utf-8')),
     )
 
     assert got[0].url.path == '/editMessageReplyMarkup'
@@ -135,7 +135,7 @@ async def test_without_message_with_audio(pgsql, fake_redis):
                 frozendict({'text': '👎 0', 'callback_data': 'dislike(5)'}),
             ]],
         }),
-    )
+    ).decode('utf-8')
 
 
 @pytest.mark.usefixtures('_existed_reaction')

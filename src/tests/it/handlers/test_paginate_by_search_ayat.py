@@ -21,6 +21,6 @@ async def test(fake_redis, pgsql, settings_ctor):
         'callback_query': frozendict({
             'data': '1',
         }),
-    }))))
+    })).decode('utf-8')))
 
     assert got[0].url.params['text'] == 'Пожалуйста, введите запрос для поиска:'

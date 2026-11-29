@@ -46,8 +46,7 @@ def update():
             }),
             'update_id': 637462858,
         }),
-        ensure_ascii=False,
-    )
+    ).decode('utf-8')
 
 
 async def test(update, fake_redis):

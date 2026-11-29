@@ -16,7 +16,7 @@ async def test_message(pgsql, fake_redis):
         FkUpdate(orjson.dumps(frozendict({
             'message': frozendict({'text': 'Kazan'}),
             'chat': frozendict({'id': 384957}),
-        }))),
+        })).decode('utf-8')),
     )
 
     assert got[0].url.params['text'] == 'Этот город не поддерживается'
@@ -30,7 +30,7 @@ async def test_location(pgsql, fake_redis):
             'chat': frozendict({'id': 34847935}),
             'latitude': 55.7887,
             'longitude': 49.1221,
-        }))),
+        })).decode('utf-8')),
     )
 
     assert got[0].url.params['text'] == 'Этот город не поддерживается'

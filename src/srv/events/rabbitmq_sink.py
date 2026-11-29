@@ -41,7 +41,7 @@ class RabbitmqSink(Sink):
             'producer': 'quranbot',
             'data': event_data,
         })
-        body_json = orjson.dumps(event)
+        body_json = orjson.dumps(event).decode('utf-8')
         try:
             validate_schema(
                 body_json,

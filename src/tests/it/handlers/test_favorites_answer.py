@@ -14,7 +14,7 @@ async def test_favorite_ayats_answer(pgsql, fake_redis):
     got = await FavoriteAyatsAnswer(debug, pgsql, fake_redis, FkAnswer(), FkLogSink()).build(
         FkUpdate(orjson.dumps(frozendict({
             'chat': frozendict({'id': 74359}),
-        }))),
+        })).decode('utf-8')),
     )
 
     assert got[0].url.params['text'] == 'Вы еще не добавляли аятов в избранное'

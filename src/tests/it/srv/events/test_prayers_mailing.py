@@ -32,14 +32,14 @@ def keyboard():
                 frozendict({'text': '08.03 ->', 'callback_data': 'pagPrDay(2024-03-08)'}),
             ],
         ],
-    }))
+    })).decode('utf-8')
 
 
 @pytest.fixture
 def mock_http_routes(respx_mock, keyboard):
     rv = frozendict({
         'return_value': httpx.Response(
-            200, text=orjson.dumps(frozendict({'ok': True, 'result': True})),
+            200, text=orjson.dumps(frozendict({'ok': True, 'result': True})).decode('utf-8'),
         ),
     })
     chat_content = frozendict({
@@ -70,7 +70,7 @@ def mock_http_routes(respx_mock, keyboard):
 def mock_http_ramadan_mode(respx_mock, keyboard):
     rv = frozendict({
         'return_value': httpx.Response(
-            200, text=orjson.dumps(frozendict({'ok': True, 'result': True})),
+            200, text=orjson.dumps(frozendict({'ok': True, 'result': True})).decode('utf-8'),
         ),
     })
     return respx_mock.get(str(furl('https://api.telegram.org/botfakeToken/sendMessage').add(

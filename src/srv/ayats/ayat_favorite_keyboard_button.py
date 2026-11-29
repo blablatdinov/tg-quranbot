@@ -36,4 +36,4 @@ class AyatFavoriteKeyboardButton(Keyboard):
                 await self._ayat.identifier().ayat_id(),
             ),
         })])
-        return orjson.dumps(keyboard)
+        return orjson.dumps(keyboard).decode('utf-8')

@@ -69,4 +69,4 @@ class PodcastKeyboard(Keyboard):
                     'callback_data': 'dislike({0})'.format(podcast_id),
                 }),
             ]],
-        }))
+        })).decode('utf-8')

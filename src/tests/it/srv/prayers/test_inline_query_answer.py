@@ -25,7 +25,7 @@ async def test(pgsql):
             'query': 'Kazan',
             'chat': frozendict({'id': 1}),
             'inline_query': frozendict({'id': 1}),
-        }))),
+        })).decode('utf-8')),
     )
 
     assert orjson.loads(got[0].url.params['results']) == [
@@ -45,5 +45,5 @@ async def test_not_processable(pgsql):
             FkUpdate(orjson.dumps(frozendict({
                 'update_id': 1,
                 'chat': frozendict({'id': 1}),
-            }))),
+            })).decode('utf-8')),
         )

@@ -26,4 +26,4 @@ class SwitchInlineQueryKeyboard(Keyboard):
             'inline_keyboard': [
                 [frozendict({'text': 'Поиск города', 'switch_inline_query_current_chat': ''})],
             ],
-        }))
+        })).decode('utf-8')

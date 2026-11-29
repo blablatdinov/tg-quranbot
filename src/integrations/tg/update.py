@@ -32,7 +32,7 @@ class TgUpdate(Update):
 
         :return: str
         """
-        return orjson.dumps(self._update_dict)
+        return orjson.dumps(self._update_dict).decode('utf-8')
 
     @override
     def asdict(self) -> frozendict:

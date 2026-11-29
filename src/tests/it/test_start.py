@@ -47,7 +47,7 @@ async def test(pgsql, fake_redis, unquote, settings_ctor):
                     ['🌟 Избранное', '🔍 Найти аят'],
                 ],
                 'resize_keyboard': True,
-            })),
+            })).decode('utf-8'),
         })),
     )
     assert unquote(got[1].url) == unquote(
@@ -68,7 +68,7 @@ async def test(pgsql, fake_redis, unquote, settings_ctor):
                     ['🌟 Избранное', '🔍 Найти аят'],
                 ],
                 'resize_keyboard': True,
-            })),
+            })).decode('utf-8'),
         })),
     )
 
@@ -92,7 +92,7 @@ async def test_exists_user(pgsql, fake_redis, unquote, settings_ctor):
                     ['🌟 Избранное', '🔍 Найти аят'],
                 ],
                 'resize_keyboard': True,
-            })),
+            })).decode('utf-8'),
         })),
     )
 
@@ -117,7 +117,7 @@ async def test_with_referrer(pgsql, fake_redis, unquote, settings_ctor):
                     ['🌟 Избранное', '🔍 Найти аят'],
                 ],
                 'resize_keyboard': True,
-            })),
+            })).decode('utf-8'),
         })),
     )
     assert unquote(got[2].url) == unquote(
@@ -133,7 +133,7 @@ async def test_with_referrer(pgsql, fake_redis, unquote, settings_ctor):
                     ['🌟 Избранное', '🔍 Найти аят'],
                 ],
                 'resize_keyboard': True,
-            })),
+            })).decode('utf-8'),
         })),
     )
 
@@ -147,6 +147,6 @@ async def test_fake_referrer(pgsql, fake_redis, referrer_id, settings_ctor):
         'message': frozendict({'text': '/start {0}'.format(referrer_id)}),
         'chat': frozendict({'id': 1}),
         'date': 0,
-    }))))
+    })).decode('utf-8')))
 
     assert len(got) == 3

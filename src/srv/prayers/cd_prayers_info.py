@@ -37,6 +37,6 @@ class CdPrayersInfo(PrayersInfo):
             self._logger.debug('Cache by key {} found, value: {}', key, cached)
             return orjson.loads(cached)
         origin = await self._origin.to_dict()
-        await self._rds.set(key, orjson.dumps(origin))
+        await self._rds.set(key, orjson.dumps(origin).decode('utf-8'))
         self._logger.debug('Cache by key {} written, value: {}', key, origin)
         return origin

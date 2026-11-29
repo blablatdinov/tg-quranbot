@@ -51,7 +51,7 @@ def test_change_ayat(db_query_vals, settings):
                 'arab_text': 'Updated arab text',
                 'transliteration': 'Updated arab transliteration',
             }),
-        })).encode('utf-8'),
+        })).decode('utf-8'),
     )
 
     time.sleep(5)

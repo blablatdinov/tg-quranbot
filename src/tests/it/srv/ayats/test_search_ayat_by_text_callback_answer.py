@@ -39,7 +39,7 @@ async def test(fake_redis, unquote, search_answer):
                 [frozendict({'text': 'стр. 1/1', 'callback_data': 'fake'})],
                 [frozendict({'text': 'Добавить в избранное', 'callback_data': 'addToFavor(1)'})],
             ],
-        })),
+        })).decode('utf-8'),
         'link_preview_options': '{"is_disabled":true}',
     })
 

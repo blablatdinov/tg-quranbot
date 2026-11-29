@@ -42,4 +42,4 @@ class NeighborAyatKeyboard(Keyboard):
             buttons.append(right_button)
         return orjson.dumps(frozendict({
             'inline_keyboard': [buttons],
-        }))
+        })).decode('utf-8')

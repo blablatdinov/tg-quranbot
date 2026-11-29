@@ -111,7 +111,7 @@ class PrayersMailingPublishedEvent(ReceivedEvent):
                             date,
                             TgChatId(
                                 FkUpdate(
-                                    orjson.dumps(frozendict({'chat': frozendict({'id': active_user[CHAT_ID]})})),
+                                    orjson.dumps(frozendict({'chat': frozendict({'id': active_user[CHAT_ID]})})).decode('utf-8'),
                                 ),
                             ),
                         ),

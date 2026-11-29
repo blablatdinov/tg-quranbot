@@ -23,7 +23,7 @@ async def test(time_machine):
 ])
 async def test_with_date(query, expected):
     got = await PrayersRequestDate().parse(FkUpdate(
-        orjson.dumps(frozendict({'message': frozendict({'text': query})})),
+        orjson.dumps(frozendict({'message': frozendict({'text': query})})).decode('utf-8'),
     ))
 
     assert got == expected

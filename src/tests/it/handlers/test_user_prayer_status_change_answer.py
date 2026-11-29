@@ -57,7 +57,7 @@ async def test_new_prayer_times(pgsql, fake_redis, time_machine, settings_ctor, 
             'callback_query': frozendict({'data': 'mark_readed(3)'}),
             'message': frozendict({'message_id': 17, 'text': 'Время намаза'}),
             'chat': frozendict({'id': 905}),
-        }))),
+        })).decode('utf-8')),
     )
 
     assert orjson.loads(
@@ -125,7 +125,7 @@ async def test_button_dates(
             'callback_query': frozendict({'data': 'mark_readed(3)'}),
             'message': frozendict({'message_id': 17, 'text': 'Время намаза'}),
             'chat': frozendict({'id': 905}),
-        }))),
+        })).decode('utf-8')),
     )
 
     assert orjson.loads(
@@ -156,7 +156,7 @@ async def test_today(pgsql, fake_redis, time_machine, settings_ctor):
                 ]),
             }),
             'chat': frozendict({'id': 905}),
-        }))),
+        })).decode('utf-8')),
     )
 
     assert orjson.loads(
@@ -227,7 +227,7 @@ async def test_without_message_text(pgsql, fake_redis, settings_ctor):
                 'chat_instance': '-8563585384798880073',
                 'data': 'mark_readed(5)',
             }),
-        }))),
+        })).decode('utf-8')),
     )
 
     assert got[0].url.path == '/sendMessage'

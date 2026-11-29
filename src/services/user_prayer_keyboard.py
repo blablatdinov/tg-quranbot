@@ -82,4 +82,4 @@ class UserPrayersKeyboard(Keyboard):
                     }),
                 ],
             ],
-        }))
+        })).decode('utf-8')

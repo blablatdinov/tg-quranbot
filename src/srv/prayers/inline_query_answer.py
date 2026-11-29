@@ -58,7 +58,7 @@ class InlineQueryAnswer(TgAnswer):
                                 'input_message_content': frozendict({'message_text': city_name}),
                             })
                             for idx, city_name in enumerate(city_names)
-                        ]),
+                        ]).decode('utf-8'),
                     )
                 ),
             ),

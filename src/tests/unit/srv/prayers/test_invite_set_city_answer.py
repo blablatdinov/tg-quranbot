@@ -43,4 +43,4 @@ async def test_invite_set_city_answer(fake_redis):
                 frozendict({'text': 'Поиск города', 'switch_inline_query_current_chat': ''}),
             ]],
         }),
-    )
+    ).decode('utf-8')

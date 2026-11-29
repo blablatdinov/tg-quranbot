@@ -46,7 +46,7 @@ class LoggedAnswer(Sendable):
                 UPDATES_LOG,
                 frozendict({
                     MESSAGES: [frozendict({
-                        MESSAGE_JSON: orjson.dumps(update.asdict()[MESSAGE_LITERAL]),
+                        MESSAGE_JSON: orjson.dumps(update.asdict()[MESSAGE_LITERAL]).decode('utf-8'),
                         IS_UNKNOWN: False,
                         TRIGGER_MESSAGE_ID: None,
                         TRIGGER_CALLBACK_ID: None,
@@ -73,7 +73,7 @@ class LoggedAnswer(Sendable):
                 frozendict({
                     MESSAGES: [
                         frozendict({
-                            MESSAGE_JSON: orjson.dumps(answer['result']),
+                            MESSAGE_JSON: orjson.dumps(answer['result']).decode('utf-8'),
                             IS_UNKNOWN: False,
                             TRIGGER_MESSAGE_ID: update.asdict()[MESSAGE_LITERAL]['message_id'],
                             TRIGGER_CALLBACK_ID: None,
@@ -92,7 +92,7 @@ class LoggedAnswer(Sendable):
                 frozendict({
                     MESSAGES: [
                         frozendict({
-                            MESSAGE_JSON: orjson.dumps(answer['result']),
+                            MESSAGE_JSON: orjson.dumps(answer['result']).decode('utf-8'),
                             IS_UNKNOWN: False,
                             TRIGGER_MESSAGE_ID: None,
                             TRIGGER_CALLBACK_ID: update.asdict()[CALLBACK_QUERY]['id'],
@@ -110,7 +110,7 @@ class LoggedAnswer(Sendable):
                 frozendict({
                     MESSAGES: [
                         frozendict({
-                            MESSAGE_JSON: orjson.dumps(answer['result']),
+                            MESSAGE_JSON: orjson.dumps(answer['result']).decode('utf-8'),
                             IS_UNKNOWN: False,
                             TRIGGER_MESSAGE_ID: None,
                             TRIGGER_CALLBACK_ID: None,
