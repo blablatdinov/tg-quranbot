@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2018-2026 Almaz Ilaletdinov <a.ilaletdinov@yandex.ru>
 # SPDX-License-Identifier: MIT
 
-import ujson
+import orjson
 
 from app_types.fk_log_sink import FkLogSink
 from app_types.fk_update import FkUpdate
@@ -16,7 +16,7 @@ async def test(fake_redis, pgsql, settings_ctor):
         pgsql,
         settings_ctor(),
         FkLogSink(),
-    ).build(FkUpdate(ujson.dumps(frozendict({
+    ).build(FkUpdate(orjson.dumps(frozendict({
         'chat': frozendict({'id': 843759}),
         'callback_query': frozendict({
             'data': '1',

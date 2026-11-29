@@ -7,7 +7,7 @@ from typing import final, override
 
 import aio_pika
 import attrs
-import ujson
+import orjson
 from loguru import logger
 from quranbot_schema_registry import validate_schema
 
@@ -41,7 +41,7 @@ class RabbitmqSink(Sink):
             'producer': 'quranbot',
             'data': event_data,
         })
-        body_json = ujson.dumps(event)
+        body_json = orjson.dumps(event)
         try:
             validate_schema(
                 body_json,

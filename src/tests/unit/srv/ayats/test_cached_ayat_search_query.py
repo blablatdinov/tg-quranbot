@@ -6,7 +6,7 @@ from typing import final, override
 
 import attrs
 import pytest
-import ujson
+import orjson
 
 from app_types.fk_log_sink import FkLogSink
 from integrations.tg.tg_answers import TgAnswer
@@ -31,7 +31,7 @@ class _TgAnswerFake(TgAnswer):
 
 @pytest.fixture
 def update():
-    return ujson.dumps(
+    return orjson.dumps(
         frozendict({
             'callback_query': None,
             'inline_query': None,

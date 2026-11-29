@@ -6,7 +6,7 @@ import datetime
 import httpx
 import pytest
 import pytz
-import ujson
+import orjson
 from eljson.json_doc import JsonDoc
 from furl import furl
 from loguru import logger
@@ -21,7 +21,7 @@ from srv.events.rabbitmq_sink import RabbitmqSink
 def _mock_http(respx_mock):
     rv = frozendict({
         'return_value': httpx.Response(
-            200, text=ujson.dumps(frozendict({'ok': True, 'result': True})),
+            200, text=orjson.dumps(frozendict({'ok': True, 'result': True})),
         ),
     })
     url = furl('https://api.telegram.org/botfakeToken/sendMessage').add(frozendict({

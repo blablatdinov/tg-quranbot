@@ -5,7 +5,7 @@ from typing import final, override
 
 import attrs
 import httpx
-import ujson
+import orjson
 from furl import furl
 
 from app_types.update import Update
@@ -31,7 +31,7 @@ class TgLinkPreviewOptions(TgAnswer):
             httpx.Request(
                 request.method,
                 furl(request.url).add(frozendict({
-                    'link_preview_options': ujson.dumps(frozendict({'is_disabled': self._disabled})),
+                    'link_preview_options': orjson.dumps(frozendict({'is_disabled': self._disabled})),
                 })).url,
             )
             for request in await self._origin.build(update)

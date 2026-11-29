@@ -4,7 +4,7 @@
 from typing import final, override
 
 import attrs
-import ujson
+import orjson
 
 from app_types.stringable import SupportsStr
 from app_types.update import Update
@@ -24,7 +24,7 @@ class TgUpdate(Update):
         :param raw_update: SupportsStr
         :return: TgUpdate
         """
-        return cls(ujson.loads(str(raw_update)))  # noqa: PEO102
+        return cls(orjson.loads(str(raw_update)))  # noqa: PEO102
 
     @override
     def __str__(self) -> str:
@@ -32,7 +32,7 @@ class TgUpdate(Update):
 
         :return: str
         """
-        return ujson.dumps(self._update_dict)
+        return orjson.dumps(self._update_dict)
 
     @override
     def asdict(self) -> frozendict:

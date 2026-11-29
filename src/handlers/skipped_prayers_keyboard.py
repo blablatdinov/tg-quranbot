@@ -4,7 +4,7 @@
 from typing import final, override
 
 import attrs
-import ujson
+import orjson
 
 from app_types.update import Update
 from integrations.tg.keyboard import Keyboard
@@ -23,7 +23,7 @@ class SkippedPrayersKeyboard(Keyboard):
         :param update: Update
         :return: str
         """
-        return ujson.dumps(frozendict({
+        return orjson.dumps(frozendict({
             'inline_keyboard': [
                 [frozendict({
                     'text': '{0}: (-1)'.format(field.value[1]),

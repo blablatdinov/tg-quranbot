@@ -4,7 +4,7 @@
 from typing import final, override
 
 import attrs
-import ujson
+import orjson
 
 from app_types.update import Update
 from services.answers.resized_keyboard import Keyboard
@@ -22,7 +22,7 @@ class SwitchInlineQueryKeyboard(Keyboard):
         :param update: Update
         :return: str
         """
-        return ujson.dumps(frozendict({
+        return orjson.dumps(frozendict({
             'inline_keyboard': [
                 [frozendict({'text': 'Поиск города', 'switch_inline_query_current_chat': ''})],
             ],

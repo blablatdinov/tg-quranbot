@@ -4,7 +4,7 @@
 from typing import final, override
 
 import attrs
-import ujson
+import orjson
 from redis.asyncio import Redis
 
 from app_types.fk_update import FkUpdate
@@ -35,8 +35,8 @@ class CdPrayersInfo(PrayersInfo):
         cached = await self._rds.get(key)
         if cached:
             self._logger.debug('Cache by key {} found, value: {}', key, cached)
-            return ujson.loads(cached)
+            return orjson.loads(cached)
         origin = await self._origin.to_dict()
-        await self._rds.set(key, ujson.dumps(origin))
+        await self._rds.set(key, orjson.dumps(origin))
         self._logger.debug('Cache by key {} written, value: {}', key, origin)
         return origin

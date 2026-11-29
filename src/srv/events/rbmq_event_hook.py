@@ -8,7 +8,7 @@ from typing import final, override
 
 import aio_pika
 import attrs
-import ujson
+import orjson
 from aiormq.abc import DeliveredMessage
 from eljson.json_doc import JsonDoc
 from quranbot_schema_registry import validate_schema
@@ -96,7 +96,7 @@ class RbmqEventHook(EventHook):
         body_json = JsonDoc.from_string(decoded_body)  # type: ignore [no-untyped-call]
         try:
             validate_schema(
-                ujson.loads(decoded_body),
+                orjson.loads(decoded_body),
                 body_json.path('$.event_name')[0],
                 body_json.path('$.event_version')[0],
             )

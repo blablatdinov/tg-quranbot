@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 
 import pytest
-import ujson
+import orjson
 
 from app_types.fk_log_sink import FkLogSink
 from app_types.fk_update import FkUpdate
@@ -13,7 +13,7 @@ from integrations.tg.tg_answers.fk_answer import FkAnswer
 async def test_message(pgsql, fake_redis):
     debug = False
     got = await PgSetUserCityAnswer(pgsql, FkAnswer(), debug, fake_redis, FkLogSink()).build(
-        FkUpdate(ujson.dumps(frozendict({
+        FkUpdate(orjson.dumps(frozendict({
             'message': frozendict({'text': 'Kazan'}),
             'chat': frozendict({'id': 384957}),
         }))),
@@ -26,7 +26,7 @@ async def test_message(pgsql, fake_redis):
 async def test_location(pgsql, fake_redis):
     debug = False
     got = await PgSetUserCityAnswer(pgsql, FkAnswer(), debug, fake_redis, FkLogSink()).build(
-        FkUpdate(ujson.dumps(frozendict({
+        FkUpdate(orjson.dumps(frozendict({
             'chat': frozendict({'id': 34847935}),
             'latitude': 55.7887,
             'longitude': 49.1221,

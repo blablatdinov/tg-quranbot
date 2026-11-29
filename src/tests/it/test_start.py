@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 
 import pytest
-import ujson
+import orjson
 from furl import furl
 from sqlalchemy import text
 
@@ -40,7 +40,7 @@ async def test(pgsql, fake_redis, unquote, settings_ctor):
             'parse_mode': 'html',
             'text': 'start admin message',
             'chat_id': 321,
-            'reply_markup': ujson.dumps(frozendict({
+            'reply_markup': orjson.dumps(frozendict({
                 'keyboard': [
                     ['🎧 Подкасты'],
                     ['🕋 Время намаза', '🏘️ Поменять город'],
@@ -61,7 +61,7 @@ async def test(pgsql, fake_redis, unquote, settings_ctor):
                 '<i>Transliteration</i>',
             ]),
             'chat_id': 321,
-            'reply_markup': ujson.dumps(frozendict({
+            'reply_markup': orjson.dumps(frozendict({
                 'keyboard': [
                     ['🎧 Подкасты'],
                     ['🕋 Время намаза', '🏘️ Поменять город'],
@@ -85,7 +85,7 @@ async def test_exists_user(pgsql, fake_redis, unquote, settings_ctor):
         .add(frozendict({
             'chat_id': 321,
             'text': 'Вы уже зарегистрированы!',
-            'reply_markup': ujson.dumps(frozendict({
+            'reply_markup': orjson.dumps(frozendict({
                 'keyboard': [
                     ['🎧 Подкасты'],
                     ['🕋 Время намаза', '🏘️ Поменять город'],
@@ -110,7 +110,7 @@ async def test_with_referrer(pgsql, fake_redis, unquote, settings_ctor):
             'parse_mode': 'html',
             'text': 'start admin message',
             'chat_id': 1,
-            'reply_markup': ujson.dumps(frozendict({
+            'reply_markup': orjson.dumps(frozendict({
                 'keyboard': [
                     ['🎧 Подкасты'],
                     ['🕋 Время намаза', '🏘️ Поменять город'],
@@ -126,7 +126,7 @@ async def test_with_referrer(pgsql, fake_redis, unquote, settings_ctor):
             'parse_mode': 'html',
             'text': 'По вашей реферальной ссылке произошла регистрация',
             'chat_id': 321,
-            'reply_markup': ujson.dumps(frozendict({
+            'reply_markup': orjson.dumps(frozendict({
                 'keyboard': [
                     ['🎧 Подкасты'],
                     ['🕋 Время намаза', '🏘️ Поменять город'],
@@ -143,7 +143,7 @@ async def test_with_referrer(pgsql, fake_redis, unquote, settings_ctor):
 async def test_fake_referrer(pgsql, fake_redis, referrer_id, settings_ctor):
     got = await FullStartAnswer(
         pgsql, FkAnswer(), FkSink(), fake_redis, settings_ctor(), FkLogSink(),
-    ).build(FkUpdate(ujson.dumps(frozendict({
+    ).build(FkUpdate(orjson.dumps(frozendict({
         'message': frozendict({'text': '/start {0}'.format(referrer_id)}),
         'chat': frozendict({'id': 1}),
         'date': 0,

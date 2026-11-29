@@ -4,7 +4,7 @@
 from typing import final, override
 
 import attrs
-import ujson
+import orjson
 
 from app_types.update import Update
 from exceptions.internal_exceptions import TelegramIntegrationsError
@@ -37,7 +37,7 @@ class UserNotSubscribedSafeSendable(Sendable):
             for error_message in error_messages:
                 if error_message not in str(err):
                     continue
-                dict_response = ujson.loads(str(err))
+                dict_response = orjson.loads(str(err))
                 return [dict_response]
             raise TelegramIntegrationsError(str(err)) from err
         return responses

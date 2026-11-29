@@ -6,7 +6,7 @@ import uuid
 
 import pytest
 import pytz
-import ujson
+import orjson
 from sqlalchemy import text
 
 from app_types.fk_log_sink import FkLogSink
@@ -82,7 +82,7 @@ async def test_without_message_text(pgsql, fake_redis):
     """
     debug = False
     got = await PodcastReactionChangeAnswer(debug, FkAnswer(), fake_redis, pgsql, FkLogSink()).build(
-        FkUpdate(ujson.dumps(frozendict({
+        FkUpdate(orjson.dumps(frozendict({
             'callback_query': frozendict({
                 'from': frozendict({'id': 905}),
                 'message': frozendict({
@@ -98,7 +98,7 @@ async def test_without_message_text(pgsql, fake_redis):
 
     assert got[0].url.path == '/sendMessage'
     assert got[0].url.params['text'] == '/podcast5'
-    assert got[1].url.params['reply_markup'] == ujson.dumps(
+    assert got[1].url.params['reply_markup'] == orjson.dumps(
         frozendict({
             'inline_keyboard': [[
                 frozendict({'text': '👍 1', 'callback_data': 'like(5)'}),
@@ -112,7 +112,7 @@ async def test_without_message_text(pgsql, fake_redis):
 async def test_without_message_with_audio(pgsql, fake_redis):
     debug = False
     got = await PodcastReactionChangeAnswer(debug, FkAnswer(), fake_redis, pgsql, FkLogSink()).build(
-        FkUpdate(ujson.dumps(frozendict({
+        FkUpdate(orjson.dumps(frozendict({
             'callback_query': frozendict({
                 'from': frozendict({'id': 905}),
                 'message': frozendict({
@@ -128,7 +128,7 @@ async def test_without_message_with_audio(pgsql, fake_redis):
     )
 
     assert got[0].url.path == '/editMessageReplyMarkup'
-    assert got[0].url.params['reply_markup'] == ujson.dumps(
+    assert got[0].url.params['reply_markup'] == orjson.dumps(
         frozendict({
             'inline_keyboard': [[
                 frozendict({'text': '👍 1', 'callback_data': 'like(5)'}),
@@ -152,7 +152,7 @@ async def test(pgsql, fake_redis, reaction, podcast_id, button1, button2):
     got = await PodcastReactionChangeAnswer(
         debug, FkAnswer(), fake_redis, pgsql, FkLogSink(),
     ).build(FkUpdate(
-        ujson.dumps(frozendict({
+        orjson.dumps(frozendict({
             'chat': frozendict({'id': 1}),
             'callback_query': frozendict({'data': '{0}({1})'.format(reaction, podcast_id)}),
             'message': frozendict({'message_id': 1, 'text': '/podcast{0}'.format(podcast_id)}),
@@ -160,7 +160,7 @@ async def test(pgsql, fake_redis, reaction, podcast_id, button1, button2):
     )
 
     assert len(got) == 1
-    assert ujson.loads(
+    assert orjson.loads(
         got[0].url.params['reply_markup'],
     ) == frozendict({
         'inline_keyboard': [[

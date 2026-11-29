@@ -6,7 +6,7 @@ from contextlib import suppress
 from typing import final, override
 
 import attrs
-import ujson
+import orjson
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from app_types.update import Update
@@ -64,7 +64,7 @@ class UserPrayersKeyboard(Keyboard):
             })
             for user_prayer in prayers
         ]
-        return ujson.dumps(frozendict({
+        return orjson.dumps(frozendict({
             'inline_keyboard': [
                 readed_buttons_line,
                 [

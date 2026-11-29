@@ -5,7 +5,7 @@ import datetime
 
 import httpx
 import pytest
-import ujson
+import orjson
 from eljson.json_doc import JsonDoc
 from furl import furl
 from loguru import logger
@@ -18,7 +18,7 @@ from srv.events.rabbitmq_sink import RabbitmqSink
 
 @pytest.fixture
 def keyboard():
-    return ujson.dumps(frozendict({
+    return orjson.dumps(frozendict({
         'inline_keyboard': [
             [
                 frozendict({'text': '\u274c', 'callback_data': 'mark_readed(1)'}),
@@ -39,7 +39,7 @@ def keyboard():
 def mock_http_routes(respx_mock, keyboard):
     rv = frozendict({
         'return_value': httpx.Response(
-            200, text=ujson.dumps(frozendict({'ok': True, 'result': True})),
+            200, text=orjson.dumps(frozendict({'ok': True, 'result': True})),
         ),
     })
     chat_content = frozendict({
@@ -70,7 +70,7 @@ def mock_http_routes(respx_mock, keyboard):
 def mock_http_ramadan_mode(respx_mock, keyboard):
     rv = frozendict({
         'return_value': httpx.Response(
-            200, text=ujson.dumps(frozendict({'ok': True, 'result': True})),
+            200, text=orjson.dumps(frozendict({'ok': True, 'result': True})),
         ),
     })
     return respx_mock.get(str(furl('https://api.telegram.org/botfakeToken/sendMessage').add(

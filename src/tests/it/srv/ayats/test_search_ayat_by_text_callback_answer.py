@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 
 import pytest
-import ujson
+import orjson
 
 from app_types.fk_log_sink import FkLogSink
 from app_types.fk_update import FkUpdate
@@ -34,7 +34,7 @@ async def test(fake_redis, unquote, search_answer):
             'Content\n',
             '<i>Transliteration</i>',
         ]),
-        'reply_markup': ujson.dumps(frozendict({
+        'reply_markup': orjson.dumps(frozendict({
             'inline_keyboard': [
                 [frozendict({'text': 'стр. 1/1', 'callback_data': 'fake'})],
                 [frozendict({'text': 'Добавить в избранное', 'callback_data': 'addToFavor(1)'})],

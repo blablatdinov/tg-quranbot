@@ -4,7 +4,7 @@
 from pathlib import Path
 
 import pytest
-import ujson
+import orjson
 from eljson.json_doc import JsonDoc
 
 
@@ -25,18 +25,18 @@ def test_generated_events(tg_client, bot_name, wait_event):
 
     assert not JsonDoc(events[0]).path('$.data.messages[0].is_unknown')[0]
     assert not JsonDoc(events[1]).path('$.data.messages[0].is_unknown')[0]
-    assert ujson.loads(
+    assert orjson.loads(
         JsonDoc(events[0]).path('$.data.messages[0].message_json')[0],
     )['text'] == '/start'
     assert (
         JsonDoc(events[1]).path('$.data.messages[0].trigger_message_id')[0]
-        == ujson.loads(
+        == orjson.loads(
             JsonDoc(events[0]).path('$.data.messages[0].message_json')[0],
         )['message_id']
     )
     assert (
         JsonDoc(events[1]).path('$.data.messages[1].trigger_message_id')[0]
-        == ujson.loads(
+        == orjson.loads(
             JsonDoc(events[0]).path('$.data.messages[0].message_json')[0],
         )['message_id']
     )

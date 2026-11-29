@@ -4,7 +4,7 @@
 import uuid
 
 import pytest
-import ujson
+import orjson
 
 from app_types.fk_update import FkUpdate
 from exceptions.internal_exceptions import NotProcessableUpdateError
@@ -20,7 +20,7 @@ async def _db_city(city_factory):
 @pytest.mark.usefixtures('_db_city')
 async def test(pgsql):
     got = await InlineQueryAnswer(FkAnswer(), pgsql).build(
-        FkUpdate(ujson.dumps(frozendict({
+        FkUpdate(orjson.dumps(frozendict({
             'update_id': 1,
             'query': 'Kazan',
             'chat': frozendict({'id': 1}),
@@ -28,7 +28,7 @@ async def test(pgsql):
         }))),
     )
 
-    assert ujson.loads(got[0].url.params['results']) == [
+    assert orjson.loads(got[0].url.params['results']) == [
         frozendict({
             'id': '0',
             'type': 'article',
@@ -42,7 +42,7 @@ async def test(pgsql):
 async def test_not_processable(pgsql):
     with pytest.raises(NotProcessableUpdateError):
         await InlineQueryAnswer(FkAnswer(), pgsql).build(
-            FkUpdate(ujson.dumps(frozendict({
+            FkUpdate(orjson.dumps(frozendict({
                 'update_id': 1,
                 'chat': frozendict({'id': 1}),
             }))),

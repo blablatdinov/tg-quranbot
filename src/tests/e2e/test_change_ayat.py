@@ -7,7 +7,7 @@ from pathlib import Path
 import pika
 import psycopg2
 import pytest
-import ujson
+import orjson
 
 
 @pytest.fixture
@@ -36,7 +36,7 @@ def test_change_ayat(db_query_vals, settings):
     channel.basic_publish(
         exchange='',
         routing_key='quranbot.ayats',
-        body=ujson.dumps(frozendict({
+        body=orjson.dumps(frozendict({
             'event_id': 'some_id',
             'event_version': 1,
             'event_name': 'Ayat.Changed',
