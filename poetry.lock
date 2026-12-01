@@ -2,34 +2,34 @@
 
 [[package]]
 name = "aio-pika"
-version = "10.1.1"
+version = "10.2.3"
 description = "Wrapper around the aiormq for asyncio and humans"
 optional = false
 python-versions = "<4,>=3.11"
 groups = ["main"]
 files = [
-    {file = "aio_pika-10.1.1-py3-none-any.whl", hash = "sha256:ebb3158982d63a2fbc3dc18b14f70444c328218cdad77a37152f5f98985b653e"},
-    {file = "aio_pika-10.1.1.tar.gz", hash = "sha256:4849fa2b6404a3a5ebb1dc07237160e6b5d4323170075bbd43aa7c8df0ed8275"},
+    {file = "aio_pika-10.2.3-py3-none-any.whl", hash = "sha256:7697e3d273e3a2a1b6bdaa96e5105650fb2543c78ba639aa6e9327430acea9d3"},
+    {file = "aio_pika-10.2.3.tar.gz", hash = "sha256:217bb7c8a10a21c41bb86ba4bd2f4ff59540d6fa7b72cb4bf30e4038563df353"},
 ]
 
 [package.dependencies]
-aiormq = ">=7.1.3,<8"
+aiormq = ">=7.2.4,<8"
 yarl = "*"
 
 [[package]]
 name = "aiormq"
-version = "7.2.0"
+version = "7.2.6"
 description = "Pure python AMQP asynchronous client library"
 optional = false
 python-versions = "<4,>=3.11"
 groups = ["main"]
 files = [
-    {file = "aiormq-7.2.0-py3-none-any.whl", hash = "sha256:e9eb0a9470fd782c2f4877a0fed05ecdde8fc4d2fd921693006054cf5434e3a6"},
-    {file = "aiormq-7.2.0.tar.gz", hash = "sha256:f6a4e727e6dd54433e99110dccfaf6e349ce597c3a3455421eb585b5bcc83c0e"},
+    {file = "aiormq-7.2.6-py3-none-any.whl", hash = "sha256:ac30c21f773545f93b412a7bc7f958cec06690c136513ab29244bf5c1959da66"},
+    {file = "aiormq-7.2.6.tar.gz", hash = "sha256:f3131d6e42bc3c2fb871242cab42a38f15d387ec04993ffbbf594baf5515bb8b"},
 ]
 
 [package.dependencies]
-pamqp = ">=4,<5"
+pamqp = ">=6,<7"
 yarl = "*"
 
 [[package]]
@@ -2205,14 +2205,14 @@ files = [
 
 [[package]]
 name = "pamqp"
-version = "4.0.1"
+version = "6.0.0"
 description = "RabbitMQ Focused AMQP low-level library"
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "pamqp-4.0.1-py3-none-any.whl", hash = "sha256:a547f45128b06e42ce8d7a739b0cfcc40f2c724770622eaaff4a3f587b1cf7d0"},
-    {file = "pamqp-4.0.1.tar.gz", hash = "sha256:9dd13b828e346622793981f14a5df817fce5de998c746209d6c0154eb8403970"},
+    {file = "pamqp-6.0.0-py3-none-any.whl", hash = "sha256:28b6e4656b6a50463f3db9277d3410064fe8b0befa34a19ab71d83195215ec96"},
+    {file = "pamqp-6.0.0.tar.gz", hash = "sha256:3a6bde25adc93fc43755b16433f8f65aa761b43664d55f10c0e4cb1e4313eb94"},
 ]
 
 [package.extras]
@@ -4614,4 +4614,4 @@ cffi = ["cffi (>=1.17,<2.0) ; platform_python_implementation != \"PyPy\" and pyt
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.15,<3.16"
-content-hash = "a447b239e473f96dc7b869ffd2cc8fcc12e2057186d2c17c86df47f95a61012d"
+content-hash = "296adb0fd6e1956475f160885ab26f8433991761f55cb25e5142ff4be7cb2b49"
