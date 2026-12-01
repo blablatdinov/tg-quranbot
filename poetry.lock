@@ -680,14 +680,14 @@ ujson = ">=1.19"
 
 [[package]]
 name = "eo-styleguide"
-version = "0.1.1"
+version = "0.2.0"
 description = "Pyeo is an advanced static analysis tool tailored specifically to enforce the principles advocated by Elegant Objects (elegantobjects.org) in Python projects. It serves as a quality control instrument to ensure that your Python code adheres to the core tenets of elegance, simplicity, and maintainability."
 optional = false
-python-versions = "<4.0,>=3.10"
+python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "eo_styleguide-0.1.1-py3-none-any.whl", hash = "sha256:96760b1f3727b151ee55cce514d286478ff4468d906b1f11b2b0c593691173a0"},
-    {file = "eo_styleguide-0.1.1.tar.gz", hash = "sha256:8c681325a7c2a4f7f8ee2d41ba5f06fff93cfaa23698d26de52f2b3a5c2bd2a8"},
+    {file = "eo_styleguide-0.2.0-py3-none-any.whl", hash = "sha256:b535a3c14698c4a679ca33cf03dae8a26307a1ef9f8d587b41ede4498647512c"},
+    {file = "eo_styleguide-0.2.0.tar.gz", hash = "sha256:b7acb2c99446daef44fe0deef11ffac803a4101d05c78d14b9e4914d1a4a63fb"},
 ]
 
 [package.dependencies]
@@ -4614,4 +4614,4 @@ cffi = ["cffi (>=1.17,<2.0) ; platform_python_implementation != \"PyPy\" and pyt
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.15,<3.16"
-content-hash = "296adb0fd6e1956475f160885ab26f8433991761f55cb25e5142ff4be7cb2b49"
+content-hash = "588ef78171e44e24318e2367ffab15bfe950778025d4d47e0b74d34a48007eba"
