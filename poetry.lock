@@ -3987,14 +3987,14 @@ sqlcipher = ["sqlcipher3_binary"]
 
 [[package]]
 name = "sqlfluff"
-version = "4.5.0"
+version = "4.6.0"
 description = "The SQL Linter for Humans"
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
 files = [
-    {file = "sqlfluff-4.5.0-py3-none-any.whl", hash = "sha256:471a9abcad8061e36b69f711a6d89393241e30f9d1e0869f79965c0ae2c889c7"},
-    {file = "sqlfluff-4.5.0.tar.gz", hash = "sha256:0b0d5b2cca03e7d138b8d899249fed5fa54083e407bbd161449c0b30f901b7b8"},
+    {file = "sqlfluff-4.6.0-py3-none-any.whl", hash = "sha256:90bec487c9ec18f63e48d9a93e8b24cd05a745a53871f5b1d1a319f2f9155e1c"},
+    {file = "sqlfluff-4.6.0.tar.gz", hash = "sha256:a5531db24eed69908a1137e292bebad746c9cd63815c93ce7d90bfd293caa569"},
 ]
 
 [package.dependencies]
@@ -4011,7 +4011,7 @@ tblib = "*"
 tqdm = "*"
 
 [package.extras]
-rs = ["sqlfluffrs (==4.5.0)"]
+rs = ["sqlfluffrs (==4.6.0)"]
 testutils = ["pytest"]
 
 [[package]]
@@ -4979,4 +4979,4 @@ cffi = ["cffi (>=1.17,<2.0) ; platform_python_implementation != \"PyPy\" and pyt
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.15,<3.16"
-content-hash = "a1dd0ee0d632888adb4cecde26851244c2ce05de5c3075d528a59a5b1bea9175"
+content-hash = "f0eeb3d9efc08040514595ca60dbc16786a5843a6789688862425c52f74cd99c"
