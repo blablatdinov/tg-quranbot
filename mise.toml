@@ -1,0 +1,133 @@
+# SPDX-FileCopyrightText: Copyright (c) 2018-2026 Almaz Ilaletdinov <a.ilaletdinov@yandex.ru>
+# SPDX-License-Identifier: MIT
+#
+# One toolchain file for every quality-gate tool and every project task.
+# Developers and CI both read it: `mise install` gets the same versions everywhere,
+# `mise run <task>` runs a task.
+# Python itself is managed by Poetry (see pyproject.toml), not by mise.
+
+[tools]
+ruff = "0.17.3"
+hadolint = "2.15.1"
+shellcheck = "0.11.0"
+lychee = "0.24.2"
+rumdl = "0.3.2"
+osv-scanner = "2.7.0"
+betterleaks = "1.9.0"
+jactionlint = "2.4.0"
+editorconfig-checker = "4.0.2"
+"pypi:check-jsonschema" = "0.39.0"
+"pypi:deptry" = "0.25.1"
+"github:sbdchd/squawk" = "2.71.0"
+"github:agent-sh/agnix" = "0.60.3"
+"github:blablatdinov/gotemir" = "0.0.3"
+
+# Tasks for this project. Run them with `mise run <name>`.
+# CI runs the same commands, so a local run and CI cannot drift apart.
+
+[tasks.compose-setup]
+run = "docker compose build"
+
+[tasks.compose-run]
+run = "docker compose up -d"
+
+[tasks.compose-test]
+run = "docker compose run --rm qbot mise run tests"
+
+[tasks.compose-bash]
+run = "docker compose run --rm qbot bash"
+
+[tasks.compose-psql]
+run = "docker compose run --rm qbot mise run psql"
+
+[tasks.compose-fmt]
+run = "docker compose run --rm qbot mise run fmt"
+
+[tasks.compose-lint]
+run = "docker compose run --rm qbot mise run lint"
+
+[tasks.run]
+depends = ["syntax-check", "type-check"]
+run = "poetry run watchmedo auto-restart --patterns='*.py' --recursive -- poetry run python src/main.py run_polling"
+
+[tasks.tests]
+depends = ["type-check"]
+run = "poetry run pytest --ignore=src/tests/e2e --cov=src --cov-report html --cov-fail-under=96"
+
+[tasks.type-check]
+run = "poetry run mypy src"
+
+[tasks.syntax-check]
+run = "poetry run ruff check src --select=F --ignore=F401,F841"
+
+# Extra CLI arguments are passed through: `mise run test -- -k foo`.
+[tasks.test]
+depends = ["syntax-check", "type-check"]
+run = "poetry run pytest"
+
+[tasks.psql]
+run = "PGPASSWORD=admin psql -h postgres -U admin -d qbot"
+
+[tasks.fmt]
+run = "poetry run ruff check src --fix --fix-only"
+
+[tasks.lint]
+run = [
+  "poetry run ruff check src --output-format=concise",
+  "git ls-files | xargs editorconfig-checker",
+  "poetry run flake8 src",
+  "poetry run mypy src",
+  "poetry run sqlfluff lint migrations --dialect postgres",
+]
+
+[tasks.check]
+description = "Run every quality gate (CI runs this exact command)"
+depends = ["lint"]
+run = [
+  # Python dependencies
+  "deptry src",
+  # Dockerfiles
+  "hadolint Dockerfile Dockerfile.dev",
+  # Shell scripts
+  "git ls-files '*.sh' | xargs -r shellcheck",
+  # Postgres migration safety
+  "squawk 'migrations/*.sql'",
+  # GitHub Actions workflows
+  "jactionlint .github/workflows/*.yml",
+  # Config files against JSON Schema
+  "check-jsonschema --builtin-schema vendor.renovate renovate.json",
+  "check-jsonschema --builtin-schema github-workflows .github/workflows/changes-tested.yml .github/workflows/installing-dependencies.yml .github/workflows/lint.yml .github/workflows/pr-check.yml .github/workflows/release.yml .github/workflows/weekly-check.yml",
+  # Markdown
+  "rumdl check README.md docs",
+  # Broken links (network-dependent)
+  "lychee --no-progress README.md docs",
+  # Secrets scanning (working tree)
+  "betterleaks detect --no-git",
+  # Vulnerability scanning in lockfile
+  "osv-scanner scan --lockfile poetry.lock",
+  # Agent instructions
+  "agnix validate AGENTS.md",
+]
+
+[tasks.fix]
+description = "Safe autofixes only (never deletes code unattended)"
+run = [
+  "poetry run ruff check src --fix --fix-only",
+  "rumdl fmt README.md docs",
+]
+
+[tasks.clean]
+run = [
+  "git clean -f -d -x -e .env -e me.session -e .venv",
+  "docker rmi bot-qbot -f",
+]
+
+[tasks.clear-cache]
+run = "redis-cli -h redis FLUSHALL"
+
+[tasks.migration]
+run = "poetry run yoyo new --sql -m"
+
+[tasks.cspell-baseline]
+description = "Generate cspell baseline"
+run = "git ls-files | grep -v -E 'src/tests/fixtures/' | xargs cspell --words-only | sort -uf > cspell_custom_words.txt"
