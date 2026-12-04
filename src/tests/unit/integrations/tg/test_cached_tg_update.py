@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2018-2026 Almaz Ilaletdinov <a.ilaletdinov@yandex.ru>
 # SPDX-License-Identifier: MIT
 
-from typing import final
+from typing import final, override
 
 from app_types.fk_update import FkUpdate
 from app_types.update import Update
@@ -23,6 +23,7 @@ class _SeUpdate(Update):  # noqa: PEO200
         self._flag = True
         return str(self._origin)
 
+    @override
     def asdict(self):
         if self._flag:
             # Exception for test

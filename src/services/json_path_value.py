@@ -40,7 +40,7 @@ class JsonPathValue(JsonPath, Generic[ET_co]):
         :return: T
         :raises ValueError: если поиск не дал результатов
         """
-        match = jsonpath_ng.parse(self._json_path).find(self._json)
+        match = jsonpath_ng.parse(str(self._json_path)).find(self._json)
         if not match:
             raise ValueError
         return match[0].value

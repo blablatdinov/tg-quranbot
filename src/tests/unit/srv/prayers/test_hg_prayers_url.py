@@ -26,10 +26,14 @@ class _FkDbConn:  # noqa: PEO200
     async def __aexit__(self, exc_type: object, exc_val: object, exc_tb: object) -> None:
         pass
 
-    async def execute(self, query: str, query_params: frozendict[str, Any] | None = None) -> _FkDbConn:  # noqa: ARG001
+    async def execute(  # noqa: OVR100
+        self,
+        query: str,
+        query_params: frozendict[str, Any] | None = None,
+    ) -> _FkDbConn:  # noqa: ARG001
         return self
 
-    def fetchone(self) -> tuple | None:
+    def fetchone(self) -> tuple | None:  # noqa: OVR100
         if self._link is None:
             return None
         return (self._link,)
