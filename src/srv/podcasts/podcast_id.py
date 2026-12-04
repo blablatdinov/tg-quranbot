@@ -48,7 +48,7 @@ class PodcastId(AsyncInt):
                 podcast_id = (await conn.execute(
                     text('SELECT podcast_id FROM podcasts ORDER BY RANDOM()'),
                 )).scalar()
-                return cast('int', podcast_id)
+                return cast('int', podcast_id)  # noqa: PEO700
             await conn.execute(
                 text('\n'.join([
                     'INSERT INTO podcast_reactions (podcast_id, user_id, reaction)',

@@ -50,7 +50,6 @@ def main(sys_args: list[str]) -> None:
     if settings.SENTRY_DSN:
         sentry_sdk.init(
             dsn=settings.SENTRY_DSN,
-            enable_tracing=True,
         )
     start_http_server(settings.PROMETHEUS_PORT)
     quranbot_polling_app = CliApp(
