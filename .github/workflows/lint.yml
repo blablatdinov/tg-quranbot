@@ -41,4 +41,4 @@ jobs:
         with:
           cache: true
       - name: Run all quality gates
-        run: mise exec -- task check
+        run: mise run check

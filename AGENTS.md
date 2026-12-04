@@ -12,17 +12,17 @@ updating the quality gates.
 The single command that runs every quality gate is:
 
 ```sh
-task check
+mise run check
 ```
 
 CI runs exactly this command, so what passes locally will pass on pull requests.
 Safe autofixes are available via:
 
 ```sh
-task fix
+mise run fix
 ```
 
-Never skip `task check` to get a change through. If a rule does not apply, add
+Never skip `mise run check` to get a change through. If a rule does not apply, add
 a narrow exception instead of disabling the check.
 
 ## Generated files — never edit by hand
@@ -44,8 +44,11 @@ Exceptions must be:
 Adding or widening an exception needs a human decision. Do not turn a failing
 check into a warning.
 
-## Toolchain versions live in mise.toml
+## Toolchain versions and tasks live in mise.toml
 
 Tool versions are pinned in `mise.toml`. Developers and CI both read it. When
 a tool needs upgrading, bump the version there and run `mise install`; do not
 install ad-hoc versions elsewhere.
+
+Project tasks (`check`, `lint`, `tests`, `fmt`, …) are also defined there; run
+them with `mise run <name>` instead of calling the underlying commands by hand.
