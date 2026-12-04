@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-26.04
     services:
       postgres:
-        image: postgres:17.11
+        image: postgres:17.12
         env:
           POSTGRES_USER: almazilaletdinov
           POSTGRES_DB: postgres
