@@ -15,7 +15,7 @@ quranbot-schema-registry = "0.0.28"
 sentry-sdk = "3.0.2"
 httpx = "0.29.0"
 pytz = "2026.6"
-sqlalchemy = {extras = ["asyncio"], version = "2.1.9"}
+sqlalchemy = {extras = ["asyncio"], version = "2.1.10"}
 asyncpg = "0.32.0"
 attrs = "26.1.0"
 jsonpath-ng = "1.17.0"
