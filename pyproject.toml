@@ -51,7 +51,7 @@ fakeredis = "2.41.0"
 telethon = "1.46.0"
 psycopg2-binary = "2.9.13"
 pika = "1.5.1"
-hypothesis = "6.170.33"
+hypothesis = "6.173.2"
 # type checking
 mypy = "2.4.1"
 types-pytz = "2026.6.0.20261206"
