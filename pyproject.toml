@@ -18,7 +18,7 @@ pytz = "2026.6"
 sqlalchemy = {extras = ["asyncio"], version = "2.1.10"}
 asyncpg = "0.32.0"
 attrs = "26.1.0"
-jsonpath-ng = "1.17.0"
+jsonpath-ng = "1.18.0"
 eo-styleguide = "0.2.0"
 redis = "8.2.0"
 furl = "2.1.4"
