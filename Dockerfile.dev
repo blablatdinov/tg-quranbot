@@ -15,8 +15,9 @@ RUN curl -O -L -C - https://github.com/editorconfig-checker/editorconfig-checker
   tar xzf ec-linux-amd64.tar.gz -C /tmp && \
   mkdir -p /root/.local/bin && \
   mv /tmp/bin/ec-linux-amd64 /root/.local/bin/ec
-RUN sh -c "$(curl --location https://taskfile.dev/install.sh)" -- -d -b /bin
-COPY poetry.lock pyproject.toml /app/
+RUN sh -c "$(curl --location https://mise.run)" && \
+  mv /root/.local/bin/mise /usr/local/bin/mise
+COPY poetry.lock pyproject.toml mise.toml /app/
 RUN poetry install
 COPY src/ /app/src
-COPY Taskfile.yml /app
+RUN mise trust mise.toml && mise install

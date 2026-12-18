@@ -11,7 +11,7 @@ services:
     build:
       context: .
       dockerfile: ./Dockerfile.dev
-    command: task run
+    command: mise run run
     volumes:
       - .env:/.env
       - ./:/app
