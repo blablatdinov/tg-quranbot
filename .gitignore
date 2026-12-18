@@ -252,3 +252,6 @@ redis-data/
 loki_data/
 
 # end docker compose volumes
+
+# Данные и логи скриптов выгрузки аудио
+scripts/umma_audio/data/
