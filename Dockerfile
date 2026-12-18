@@ -3,20 +3,20 @@
 
 FROM python:3.15.3-slim as base
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1
-ENV POETRY_VIRTUALENVS_IN_PROJECT=true
 WORKDIR /app
 
-FROM base as poetry
-# renovate: datasource=pypi depName=poetry
-RUN pip install poetry==2.0.1
-COPY poetry.lock pyproject.toml /app/
-RUN poetry install --without dev
+FROM base as uv
+# renovate: datasource=github-releases depName=astral-sh/uv
+COPY --from=ghcr.io/astral-sh/uv:0.12.2 /uv /usr/local/bin/uv
+ENV UV_PROJECT_ENVIRONMENT=/app/.venv
+COPY uv.lock pyproject.toml /app/
+RUN uv sync --frozen --no-dev
 
 FROM python:3.15.3-slim as runtime
 
 # Copy only requirements to cache them in docker layer
 WORKDIR /app
-COPY --from=poetry /app/.venv /app/.venv
+COPY --from=uv /app/.venv /app/.venv
 
 # Creating folders, and files for a project:
 COPY src /app

@@ -3,11 +3,12 @@
 
 FROM python:3.15.3-slim
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1
-ENV POETRY_VIRTUALENVS_IN_PROJECT=true
 ENV EC_VERSION="v3.1.2"
 ENV PATH="/root/.local/bin:$PATH"
+ENV UV_PROJECT_ENVIRONMENT=/app/.venv
 WORKDIR /app
-RUN pip install poetry==2.0.1 --no-cache-dir
+# renovate: datasource=github-releases depName=astral-sh/uv
+COPY --from=ghcr.io/astral-sh/uv:0.12.2 /uv /usr/local/bin/uv
 RUN apt-get update \
   && apt-get install gcc curl postgresql-client git redis -y --no-install-recommends \
   && rm -rf /var/lib/apt/lists
@@ -17,7 +18,7 @@ RUN curl -O -L -C - https://github.com/editorconfig-checker/editorconfig-checker
   mv /tmp/bin/ec-linux-amd64 /root/.local/bin/ec
 RUN sh -c "$(curl --location https://mise.run)" && \
   mv /root/.local/bin/mise /usr/local/bin/mise
-COPY poetry.lock pyproject.toml mise.toml /app/
-RUN poetry install
+COPY uv.lock pyproject.toml mise.toml /app/
+RUN uv sync --frozen
 COPY src/ /app/src
 RUN mise trust mise.toml && mise install
