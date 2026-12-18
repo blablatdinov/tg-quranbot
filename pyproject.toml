@@ -1,84 +1,83 @@
 # SPDX-FileCopyrightText: Copyright (c) 2018-2026 Almaz Ilaletdinov <a.ilaletdinov@yandex.ru>
 # SPDX-License-Identifier: MIT
 
-[tool.poetry]
+[project]
 name = "tg-quranbot"
 version = "3.8.9"
 description = ""
-authors = ["Almaz Ilaletdinov <a.ilaletdinov@yandex.ru>"]
-package-mode = false
+requires-python = ">=3.15,<3.16"
+dependencies = [
+  "loguru==0.8.0",
+  "quranbot-schema-registry==0.0.28",
+  "sentry-sdk==3.1.0",
+  "httpx==0.29.0",
+  "pytz==2026.6",
+  "sqlalchemy[asyncio]==2.1.10",
+  "asyncpg==0.32.0",
+  "attrs==26.1.0",
+  "jsonpath-ng==1.18.0",
+  "eo-styleguide==0.2.0",
+  "redis==8.2.1",
+  "furl==2.1.4",
+  "eljson==0.0.1",
+  "python-dateutil==4.0.0",
+  "aio-pika==10.2.7",
+  "apscheduler==3.11.3",
+  "jinja2==3.1.6",
+  "pydantic-settings==2.16.4",
+  "more-itertools==11.2.1",
+  "lxml==6.2.1",
+  "prometheus-client==0.27.0",
+  "watchdog[watchmedo]==7.1.1",
+  "orjson==3.13.0",
+]
 
-[tool.poetry.dependencies]
-python = ">=3.15,<3.16"
-loguru = "0.8.0"
-quranbot-schema-registry = "0.0.28"
-sentry-sdk = "3.1.0"
-httpx = "0.29.0"
-pytz = "2026.6"
-sqlalchemy = {extras = ["asyncio"], version = "2.1.10"}
-asyncpg = "0.32.0"
-attrs = "26.1.0"
-jsonpath-ng = "1.18.0"
-eo-styleguide = "0.2.0"
-redis = "8.2.1"
-furl = "2.1.4"
-eljson = "0.0.1"
-python-dateutil = "4.0.0"
-aio-pika = "10.2.7"
-apscheduler = "3.11.3"
-jinja2 = "3.1.6"
-pydantic-settings = "2.16.4"
-more-itertools = "11.2.1"
-lxml = "6.2.1"
-prometheus-client = "0.27.0"
-watchdog = {version = "7.1.1", extras = ["watchmedo"]}
-orjson = "3.13.0"
+[dependency-groups]
+dev = [
+  # tests
+  "pytest-cov==7.1.0",
+  "pytest==9.2.0",
+  "pytest-asyncio==1.5.0",
+  "pytest-mock==3.17.0",
+  "pytest-lazy-fixtures==1.4.1",
+  "pytest-randomly==5.1.0",
+  "pytest-retry==1.7.0",
+  "pytest-test-radar==0.0.1a12",
+  "mutmut==3.10.0",
+  "respx==0.23.1",
+  "time-machine==3.6.0",
+  "fakeredis==2.41.0",
+  "telethon==1.46.0",
+  "psycopg2-binary==2.9.13",
+  "pika==1.5.2",
+  "hypothesis==6.177.1",
+  # type checking
+  "mypy==2.4.1",
+  "types-pytz==2026.6.0.20261217",
+  "types-redis==4.6.0.20241004",
+  "types-pytest-lazy-fixture==0.6.3.20260518",
+  "types-python-dateutil==2.9.0.20261218",
+  "types-ujson==5.10.0.20250822",
+  "asyncpg-stubs==0.32.0",
+  # style checks
+  "wemake-python-styleguide @ git+https://github.com/wemake-services/wemake-python-styleguide",
+  "ruff==0.17.8",
+  "ondivi==0.7.3",
+  "flake8-final==0.0.4",
+  "flake8-override==0.1.1",
+  "flake8-no-json==0.0.3",
+  "vulture==2.16",
+  "sqlfluff==4.6.1",
+  "flake8-no-private-methods==0.0.2",
+  "flake8-frozen-collections==0.0.1",
+  # other
+  "deltaver==1.0.2",
+  "yoyo-migrations==9.0.0",
+  "faker==40.69.0",
+]
 
-[tool.poetry.group.dev.dependencies]
-# tests
-pytest-cov = "7.1.0"
-pytest = "9.2.0"
-pytest-asyncio = "1.5.0"
-pytest-mock = "3.17.0"
-pytest-lazy-fixtures = "1.4.1"
-pytest-randomly = "5.1.0"
-pytest-retry = "1.7.0"
-pytest-test-radar = "0.0.1a12"
-mutmut = "3.10.0"
-respx = "0.23.1"
-time-machine = "3.6.0"
-fakeredis = "2.41.0"
-telethon = "1.46.0"
-psycopg2-binary = "2.9.13"
-pika = "1.5.2"
-hypothesis = "6.177.1"
-# type checking
-mypy = "2.4.1"
-types-pytz = "2026.6.0.20261217"
-types-redis = "4.6.0.20241004"
-types-pytest-lazy-fixture = "0.6.3.20260518"
-types-python-dateutil = "2.9.0.20261218"
-types-ujson = "5.10.0.20250822"
-asyncpg-stubs = "0.32.0"
-# style checks
-wemake-python-styleguide = { git = "https://github.com/wemake-services/wemake-python-styleguide", branch="master" }
-ruff = "0.17.8"
-ondivi = "0.7.3"
-flake8-final = "0.0.4"
-flake8-override = "0.1.1"
-flake8-no-json = "0.0.3"
-vulture = "2.16"
-sqlfluff = "4.6.1"
-flake8-no-private-methods = "0.0.2"
-flake8-frozen-collections = "0.0.1"
-# other
-deltaver = "1.0.2"
-yoyo-migrations = "9.0.0"
-faker = "40.69.0"
-
-[build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+[tool.uv]
+package = false
 
 [tool.black]
 skip-string-normalization = true

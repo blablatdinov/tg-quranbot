@@ -23,5 +23,5 @@ sd '@attrs.define(.+)' '@attrs.define' **/*.py
 Поиск мутантов
 
 ```bash
-poetry run mutmut run
+uv run mutmut run
 ```

@@ -5,6 +5,6 @@ SPDX-License-Identifier: MIT
 # Поиск неиспользуемого кода
 
 ```bash
-poetry pip install vulture
-poetry run vulture src --exclude '*test*'
+uv pip install vulture
+uv run vulture src --exclude '*test*'
 ```
