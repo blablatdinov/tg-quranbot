@@ -73,7 +73,7 @@ dev = [
   # other
   "deltaver==1.0.2",
   "yoyo-migrations==9.0.0",
-  "faker==40.69.0",
+  "faker==40.83.0",
 ]
 
 [tool.uv]
