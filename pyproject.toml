@@ -22,7 +22,7 @@ dependencies = [
   "eljson==0.0.1",
   "python-dateutil==4.0.0",
   "aio-pika==10.2.7",
-  "apscheduler==3.11.3",
+  "apscheduler==3.11.4",
   "jinja2==3.1.6",
   "pydantic-settings==2.16.4",
   "more-itertools==11.2.1",
