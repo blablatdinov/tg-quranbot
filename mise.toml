@@ -19,7 +19,7 @@ editorconfig-checker = "4.0.2"
 "pypi:check-jsonschema" = "0.39.0"
 "pypi:deptry" = "0.25.1"
 "github:sbdchd/squawk" = "2.71.0"
-"github:agent-sh/agnix" = "0.60.3"
+"github:agent-sh/agnix" = "0.67.1"
 "github:blablatdinov/gotemir" = "0.0.3"
 
 # Tasks for this project. Run them with `mise run <name>`.
